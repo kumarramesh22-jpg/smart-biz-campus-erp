@@ -12,7 +12,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { Student, Tenant } from '../lib/types';
+import type { Student, Tenant } from '../lib/types';
+
 
 interface Props {
   tenant: Tenant;

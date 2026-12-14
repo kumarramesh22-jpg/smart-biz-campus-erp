@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
-import { TenantCategory } from './types';
+import type { TenantCategory } from './types';
+
 
 export const PRESET_ITEMS: Record<
   Exclude<TenantCategory, 'school_college'>,

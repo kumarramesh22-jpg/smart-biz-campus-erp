@@ -13,7 +13,8 @@ import {
   Edit3,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { BillingItem, InvoiceLineItem, Tenant } from '../lib/types';
+import type { BillingItem, InvoiceLineItem, Tenant } from '../lib/types';
+
 
 interface Props {
   tenant: Tenant;

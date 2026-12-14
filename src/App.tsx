@@ -10,7 +10,8 @@ import {
   Check,
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
-import { Tenant, TenantCategory } from './lib/types';
+import type { Tenant, TenantCategory } from './lib/types';
+
 import {
   clearSampleDataForTenant,
   createTenantWithSampleData,
