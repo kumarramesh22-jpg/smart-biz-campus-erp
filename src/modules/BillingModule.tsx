@@ -563,21 +563,26 @@ export default function BillingModule({ tenant }: Props) {
               >
                 <Share2 className="w-4 h-4" /> WhatsApp
               </button>
-            </div>
-          </div>
+              </div>
         </div>
-      )}
+      </div>
+    )}
+
 
       {showQrModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-2xl max-w-xs w-full p-5 text-center space-y-3">
             <h4 className="font-bold text-slate-800">Scan to Pay Rs.{grandTotal}</h4>
             <img
-              alt="UPI QR"
-              className="mx-auto w-48 h-48 border rounded-xl p-2"
-              src={`https://qrserver.com{encodeURIComponent(
-                `upi://pay?pa=${tenant.upi_id}&pn=${tenant.name}&am=${grandTotal}&cu=INR`
-              )}`}
+                      src={
+                        'https://qrserver.com' +
+                        encodeURIComponent(
+                          `upi://pay?pa=${tenant.upi_id}&pn=${tenant.name}&am=${grandTotal}&cu=INR`
+                        )
+                      }
+            
+            
+   
             />
             <p className="text-xs text-slate-500">UPI ID: {tenant.upi_id}</p>
             <button
