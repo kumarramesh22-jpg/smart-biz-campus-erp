@@ -142,12 +142,15 @@ export default function BillingModule({ tenant }: Props) {
     const lines = (inv.items_json as InvoiceLineItem[])
       .map((i, idx) => `${idx + 1}. ${i.name} (${i.qty} ${i.unit}) = Rs.${i.line_total}`)
       .join('\n');
-    const text = `*${tenant.name}*\nBill No: ${inv.invoice_no}\nCustomer: ${inv.customer_name}\n------------------\n${lines}\n------------------\nSubtotal: Rs.${inv.subtotal}\nTax: Rs.${inv.tax_total}\nDiscount: Rs.${inv.discount}\n*Grand Total: Rs.${inv.grand_total}* (${inv.payment_mode})\n\n${tenant.receipt_footer}`;
-    const phone = inv.customer_phone ? `91${inv.customer_phone.replace(/\D/g, '').slice(-10)}` : '';
-    window.open(`https://https://wa.me{phone}?text=${encodeURIComponent(text)}`, '_blank');
-  }
-
-  async function saveItem(e: React.FormEvent) {
+      function sendWhatsAppReceipt(inv: any) {
+        const lines = (inv.items_json as InvoiceLineItem[])
+          .map((i, idx) => `${idx + 1}. ${i.name} (${i.qty} ${i.unit}) = Rs.${i.line_total}`)
+          .join('\n');
+        const text = `*${tenant.name}*\nBill No: ${inv.invoice_no}\nCustomer: ${inv.customer_name}\n------------------\n${lines}\n------------------\nSubtotal: Rs.${inv.subtotal}\nTax: Rs.${inv.tax_total}\nDiscount: Rs.${inv.discount}\n*Grand Total: Rs.${inv.grand_total}* (${inv.payment_mode})\n\n${tenant.receipt_footer}`;
+        const phone = inv.customer_phone ? `91${inv.customer_phone.replace(/\D/g, '').slice(-10)}` : '';
+        window.open('https://wa.me' + phone + '?text=' + encodeURIComponent(text), '_blank');
+      }
+    
     e.preventDefault();
     if (!editingItem?.name) return;
     if (editingItem.id) {
