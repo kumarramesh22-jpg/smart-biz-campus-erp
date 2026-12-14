@@ -160,14 +160,10 @@ export default function EducationModule({ tenant }: Props) {
   function sendFeeWhatsApp(rec: any) {
     const stu = rec.student || rec.erp_students;
     const text = `*${tenant.name}*\nFee Receipt: ${rec.receipt_no}\nStudent: ${stu?.full_name || ''}\nAmount Paid: Rs.${rec.amount_paid}`;
-    const phone = stu?.parent_phone
-      ? `91${stu.parent_phone.replace(/\D/g, '').slice(-10)}`
-      : '';
-    window.open(
-      `https://wa.me{phone}?text=${encodeURIComponent(text)}`,
-      '_blank'
-    );
+    const url = 'https://wa.me' + encodeURIComponent(text);
+    window.open(url, '_blank');
   }
+  
   
 
   async function saveAttendance() {
