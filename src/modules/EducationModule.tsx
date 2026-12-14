@@ -159,7 +159,7 @@ export default function EducationModule({ tenant }: Props) {
 
   function sendFeeWhatsApp(rec: any) {
     const stu = rec.student || rec.erp_students;
-    const text = `*${tenant.name}*\nFee Receipt: ${rec.receipt_no}\nStudent: ${stu?.full_name} (${stu?.roll_no})\nClass/Course: ${stu?.class_or_course}\nTerm: ${rec.term_name}\n*Amount Paid: Rs.${rec.amount_paid}* (${rec.payment_mode})\n\n${tenant.receipt_footer}`;
+    const text = `*${tenant.name}*\nFee Receipt: ${rec.receipt_no}\nStudent: ${stu?.full_name || ''}\nAmount Paid: Rs.${rec.amount_paid}`;
     const phone = stu?.parent_phone
       ? `91${stu.parent_phone.replace(/\D/g, '').slice(-10)}`
       : '';
@@ -168,6 +168,7 @@ export default function EducationModule({ tenant }: Props) {
       '_blank'
     );
   }
+  
 
   async function saveAttendance() {
     const rows = students.map((s) => ({
